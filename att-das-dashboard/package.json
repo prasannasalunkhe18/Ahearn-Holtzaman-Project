@@ -1,0 +1,44 @@
+{
+  "name": "att-das-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/next-dev-pid.mjs dev",
+    "dev:turbo": "node scripts/next-dev-pid.mjs dev:turbo",
+    "dev:clean": "npm run dev:stop && node scripts/clean.mjs && node scripts/next-dev-pid.mjs dev",
+    "clean": "node scripts/clean.mjs",
+    "dev:stop": "node scripts/next-dev-pid.mjs stop",
+    "prebuild": "node scripts/next-dev-pid.mjs ensure-stopped",
+    "build": "next build",
+    "prestart": "node scripts/verify-build.mjs",
+    "start": "next start -p 3000",
+    "test:prod": "npm run build && node scripts/smoke-prod.mjs",
+    "lint": "next lint",
+    "seed": "npx tsx scripts/seed-weekly.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.100.0",
+    "@tanstack/react-table": "^8.21.3",
+    "autoprefixer": "^10.4.27",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.6",
+    "exceljs": "^4.4.0",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^4.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8.5.8",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

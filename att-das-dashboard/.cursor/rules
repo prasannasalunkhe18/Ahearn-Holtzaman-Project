@@ -1,0 +1,18 @@
+This is the AT&T DAS Amtrak project dashboard for Ahearn Holtzman Inc.
+
+Stack: Next.js 14 App Router, TypeScript, Supabase, Tailwind CSS, Apache ECharts, TanStack Table.
+
+Brand: Dark mode first (#0F0F0F bg, #8B1A1A red accent, white text).
+Fonts: Barlow Condensed for headings/numbers, IBM Plex Sans for body.
+
+Key data entities: locations, snapshots, location_kpis, weekly_production,
+installation_items, rf_test_segments, remote_tracker, progress_photos.
+
+All Supabase queries use the server client (supabase/server.ts) in Server Components
+and the browser client (supabase/client.ts) in Client Components.
+
+Status values: 'complete' | 'in_progress' | 'pending_access' | 'not_started'
+
+Never use inline styles for colors — always use Tailwind classes or CSS variables.
+Never hardcode data in page components — always query from Supabase.
+Seed data lives in lib/data/seed-data.ts and is inserted via scripts/seed-weekly.ts.
